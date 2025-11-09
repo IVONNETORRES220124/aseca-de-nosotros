@@ -1,0 +1,321 @@
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyArfhJrekWUTY8oQYk5nU3N4D-KWjTaDL8",
+  authDomain: "gestion-9063d.firebaseapp.com",
+  projectId: "gestion-9063d",
+  storageBucket: "gestion-9063d.firebasestorage.app",
+  messagingSenderId: "46019139961",
+  appId: "1:46019139961:web:49c8e0d3d43258c2c2b7a8"
+};
+
+// Initialize Firebase
+Firebase.initializeApp(firebaseConfig)
+const bd = Firebase.firestore();
+
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <!-- basic -->
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <!-- mobile metas -->
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
+      <!-- site metas -->
+      <title>LA LOBERA</title>
+      <meta name="keywords" content="">
+      <meta name="description" content="">
+      <meta name="author" content="">
+      <!-- bootstrap css -->
+      <link rel="stylesheet" href="css/bootstrap.min.css">
+      <!-- style css -->
+      <link rel="stylesheet" href="css/style.css">
+      <!-- Responsive-->
+      <link rel="stylesheet" href="css/responsive.css">
+      <!-- fevicon -->
+      <link rel="icon" href="images/fevicon.png" type="image/gif" />
+      <!-- Scrollbar Custom CSS -->
+      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+      <!-- Tweaks for older IEs-->
+      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+      <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
+   </head>
+  <meta charset="UTF-8">
+  <title>Formulario de Factura Dinámico</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 900px;
+      margin: auto;
+      background-color: #f7f7f7;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    fieldset {
+      background: #fff;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 10px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      color: #555;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 4px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+    }
+    .table-container {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f0f0f0;
+    }
+    .right {
+      text-align: right;
+    }
+    button {
+      cursor: pointer;
+    }
+    .btn-add {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+    }
+    .btn-remove {
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .submit-btn {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      font-size: 1em;
+      margin-top: 20px;
+    }
+    input[readonly] {
+      background-color: #e9ecef;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Formulario de Factura</h1>
+
+  <form id="facturaForm">
+
+    <fieldset>
+      <legend>Datos del Emisor</legend>
+      <label for="emisorNombre">Nombre / Razón Social:</label>
+      <input type="text" id="emisorNombre" name="emisorNombre" required>
+
+      <label for="emisorRFC">RFC:</label>
+      <input type="text" id="emisorRFC" name="emisorRFC" required>
+
+      <label for="emisorDireccion">Dirección:</label>
+      <textarea id="emisorDireccion" name="emisorDireccion" rows="2" required></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos del Receptor</legend>
+      <label for="receptorNombre">Nombre / Razón Social:</label>
+      <input type="text" id="receptorNombre" name="receptorNombre" required>
+
+      <label for="receptorRFC">RFC:</label>
+      <input type="text" id="receptorRFC" name="receptorRFC" required>
+
+      <label for="receptorDireccion">Dirección:</label>
+      <textarea id="receptorDireccion" name="receptorDireccion" rows="2" required></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos de la Factura</legend>
+      <label for="facturaNumero">Número de Factura:</label>
+      <input type="text" id="facturaNumero" name="facturaNumero" required>
+
+      <label for="fechaEmision">Fecha de Emisión:</label>
+      <input type="date" id="fechaEmision" name="fechaEmision" required>
+
+      <label for="metodoPago">Método de Pago:</label>
+      <select id="metodoPago" name="metodoPago" required>
+        <option value="">-- Seleccione --</option>
+        <option value="Transferencia">Transferencia</option>
+        <option value="Efectivo">Efectivo</option>
+        <option value="Tarjeta">Tarjeta</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="moneda">Moneda:</label>
+      <select id="moneda" name="moneda" required>
+        <option value="">-- Seleccione --</option>
+        <option value="MXN">MXN – Peso mexicano</option>
+        <option value="USD">USD – Dólar estadounidense</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </fieldset>
+
+    <fieldset>
+      <legend>Conceptos / Detalles</legend>
+      <div class="table-container">
+        <button type="button" class="btn-add" id="addRowBtn">+ Agregar Concepto</button>
+        <table id="conceptosTable">
+          <thead>
+            <tr>
+              <th>Descripción</th>
+              <th>Cantidad</th>
+              <th>Precio Unitario</th>
+              <th>Descuento</th>
+              <th>Tasa IVA (%)</th>
+              <th>Importe</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Filas se agregarán aquí dinámicamente -->
+          </tbody>
+        </table>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Resumen</legend>
+      <label for="subtotal">Subtotal:</label>
+      <input type="text" id="subtotal" name="subtotal" readonly value="0">
+
+      <label for="totalIva">Total IVA:</label>
+      <input type="text" id="totalIva" name="totalIva" readonly value="0">
+
+      <label for="totalGeneral">Total General:</label>
+      <input type="text" id="totalGeneral" name="totalGeneral" readonly value="0">
+
+      <label for="observaciones">Observaciones (opcional):</label>
+      <textarea id="observaciones" name="observaciones" rows="2"></textarea>
+    </fieldset>
+
+    <button type="submit" class="submit-btn">Generar Datos de Factura</button>
+
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tableBody = document.querySelector('#conceptosTable tbody');
+      const addRowBtn = document.getElementById('addRowBtn');
+
+      addRowBtn.addEventListener('click', () => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><input type="text" name="descripcion[]" required></td>
+          <td><input type="number" name="cantidad[]" class="cantidad" min="1" step="any" value="1" required></td>
+          <td><input type="number" name="precioUnitario[]" class="precioUnitario" min="0" step="any" value="0" required></td>
+          <td><input type="number" name="descuento[]" class="descuento" min="0" step="any" value="0"></td>
+          <td><input type="number" name="tasaIVA[]" class="tasaIVA" min="0" step="any" value="16" required></td>
+          <td><input type="text" name="importe[]" class="importe" readonly value="0"></td>
+          <td><button type="button" class="btn-remove">Eliminar</button></td>
+        `;
+        tableBody.appendChild(row);
+
+        const inputs = row.querySelectorAll('.cantidad, .precioUnitario, .descuento, .tasaIVA');
+        inputs.forEach(input => input.addEventListener('input', updateRow));
+        row.querySelector('.btn-remove').addEventListener('click', () => {
+          row.remove();
+          calcularResumen();
+        });
+
+        updateRow.call(row);
+      });
+
+      function updateRow() {
+        const row = this.closest('tr');
+        const cantidad = parseFloat(row.querySelector('.cantidad').value) || 0;
+        const precio = parseFloat(row.querySelector('.precioUnitario').value) || 0;
+        const descuento = parseFloat(row.querySelector('.descuento').value) || 0;
+        const tasa = parseFloat(row.querySelector('.tasaIVA').value) || 0;
+
+        const base = cantidad * precio;
+        const afterDesc = base - descuento;
+        const iva = afterDesc * (tasa / 100);
+        const importe = afterDesc + iva;
+
+        row.querySelector('.importe').value = importe.toFixed(2);
+        calcularResumen();
+      }
+
+      function calcularResumen() {
+        let subtotal = 0;
+        let totalIva = 0;
+        const rows = tableBody.querySelectorAll('tr');
+        rows.forEach(row => {
+          const cantidad = parseFloat(row.querySelector('.cantidad').value) || 0;
+          const precio = parseFloat(row.querySelector('.precioUnitario').value) || 0;
+          const descuento = parseFloat(row.querySelector('.descuento').value) || 0;
+          const tasa = parseFloat(row.querySelector('.tasaIVA').value) || 0;
+
+          const base = cantidad * precio;
+          const afterDesc = base - descuento;
+          const iva = afterDesc * (tasa / 100);
+
+          subtotal += afterDesc;
+          totalIva += iva;
+        });
+
+        const totalGeneral = subtotal + totalIva;
+
+        document.getElementById('subtotal').value = subtotal.toFixed(2);
+        document.getElementById('totalIva').value = totalIva.toFixed(2);
+        document.getElementById('totalGeneral').value = totalGeneral.toFixed(2);
+      }
+
+      // Al cargar, agregamos una fila por defecto
+      addRowBtn.click();
+
+      document.getElementById('facturaForm').addEventListener('submit', (event) => {
+        event.preventDefault();
+        // Aquí puedes procesar los datos (enviar al servidor, generar PDF, etc.)
+        alert('Formulario listo. Verifica los datos antes de continuar.');
+        // Ejemplo: console.log(new FormData(event.target));
+      });
+    });
+  </script>
+
+</body>
+</html>

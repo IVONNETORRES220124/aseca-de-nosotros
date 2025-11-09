@@ -1,0 +1,160 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>VIVERO LA LOBERA – Facturación</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
+  <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css" media="screen">
+</head>
+
+<body class="main-layout products_page">
+  <!-- (Aquí podrías conservar tu header tal como está) -->
+  <header>
+    <!-- … tu bloque header … -->
+  </header>
+
+  <section class="container py-5">
+    <div class="row">
+      <div class="col-12">
+        <h2 class="text-center mb-4">DATOS PARA EMITIR TU FACTURA</h2>
+      </div>
+    </div>
+    <form id="facturaForm" class="bg-white p-4 rounded shadow">
+      <div class="mb-4">
+        <h4>DATOS DEL Emisor</h4>
+        <div class="form-group">
+          <label for="emisorNombre">NOMBRE / RAZON SOCIAL:</label>
+          <input type="text" id="emisorNombre" name="emisorNombre" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="emisorRFC">RFC:</label>
+          <input type="text" id="emisorRFC" name="emisorRFC" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="emisorDireccion">Dirección:</label>
+          <textarea id="emisorDireccion" name="emisorDireccion" rows="2" class="form-control" required></textarea>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4>DATOS DEL RECEPTOR</h4>
+        <div class="form-group">
+          <label for="receptorNombre">NOMBRE / RAZON SOCIAL:</label>
+          <input type="text" id="receptorNombre" name="receptorNombre" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="receptorRFC">RFC:</label>
+          <input type="text" id="receptorRFC" name="receptorRFC" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="receptorDireccion">DIRECCION:</label>
+          <textarea id="receptorDireccion" name="receptorDireccion" rows="2" class="form-control" required></textarea>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4>DATOS DE LA FACTURA</h4>
+        <div class="form-group">
+          <label for="facturaNumero">FOLIO DE COMPRA:</label>
+          <input type="text" id="facturaNumero" name="facturaNumero" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="fechaEmision">FECHA DE EMISION:</label>
+          <input type="date" id="fechaEmision" name="fechaEmision" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label for="metodoPago">METODO DE PAGO:</label>
+          <select id="metodoPago" name="metodoPago" class="form-control" required>
+            <option value="">-- Seleccione --</option>
+            <option value="TRANSFERENCIA">TRANSFERENCIA</option>
+            <option value="EFECTIVO">EFECTIVO</option>
+            <option value="TARJETA">TARJETA</option>
+            <option value="CHEQUE">CHEQUE</option>
+            <option value="OTRO">OTRO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="moneda">Moneda:</label>
+          <select id="moneda" name="moneda" class="form-control" required>
+            <option value="">-- Seleccione --</option>
+            <option value="MXN">MXN – Peso mexicano</option>
+            <option value="USD">USD – Dólar estadounidense</option>
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4>CONSEPTOS / DETALLES</h4>
+        <div class="table-responsive">
+          <button type="button" class="btn btn-success mb-2" id="addRowBtn">+ AGREGAR CONSEPTO</button>
+          <table class="table table-bordered" id="conceptosTable">
+            <thead class="thead-light">
+              <tr>
+                <th>DESCRIPCION</th>
+                <th>CANTIDAD</th>
+                <th>PRECIO UNITARIO</th>
+                <th>DESCUENTO APLICADO</th>
+                <th>TASA DE IVA (%)</th>
+                <th>IMPORTE</th>
+                <th>ACCION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filas dinámicas -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h4>RESUMEN</h4>
+        <div class="form-group">
+          <label for="subtotal">SUBTOTAL:</label>
+          <input type="text" id="subtotal" name="subtotal" class="form-control" readonly value="0">
+        </div>
+        <div class="form-group">
+          <label for="totalIva">TOTAL IVA:</label>
+          <input type="text" id="totalIva" name="totalIva" class="form-control" readonly value="0">
+        </div>
+        <div class="form-group">
+          <label for="totalGeneral">TOTAL GENERAL:</label>
+          <input type="text" id="totalGeneral" name="totalGeneral" class="form-control" readonly value="0">
+        </div>
+        <div class="form-group">
+          <label for="observaciones">OBSERVACIONES (OPCIONAL):</label>
+          <textarea id="observaciones" name="observaciones" rows="2" class="form-control"></textarea>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary btn-lg">GENERAR DATOS DE FACTURA</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- (Opcionalmente conservar tu footer) -->
+  <footer>
+    <!-- … tu bloque footer … -->
+  </footer>
+
+  <script src="js/jquery.min.js"></script>
+  <script src="js/popper.min.js"></script>
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/jquery-3.0.0.min.js"></script>
+  <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="FUNCION.js"></script>
+
+  
+</body>
+</html>
+
